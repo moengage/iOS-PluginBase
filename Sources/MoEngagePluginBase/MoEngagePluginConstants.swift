@@ -38,7 +38,7 @@ public struct MoEngagePluginConstants {
         static let appId = "appId"
         static let campaignName = "campaignName"
         static let event = "event"
-        static let message = "message"
+        public static let message = "message"
         static let integrationMeta = "integrationMeta"
         static let integrationType = "type"
         static let integrationVersion = "version"
