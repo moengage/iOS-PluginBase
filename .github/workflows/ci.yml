@@ -31,13 +31,11 @@ jobs:
           echo "$variable" >> $GITHUB_ENV
         done
 
-    # Public CI actions, pinned to a release tag so a change there reaches this check only when the tag moves.
-    # The check needs no stored token.
+    # Public CI actions (default branch). The check needs no stored token.
     - name: Checkout CI actions
       uses: actions/checkout@v4
       with:
         repository: moengage/sdk-ci-actions
-        ref: v3
         path: sdk-ci-actions
         persist-credentials: false
 
@@ -67,13 +65,11 @@ jobs:
           echo "$variable" >> $GITHUB_ENV
         done
 
-    # Public CI actions, pinned to a release tag so a change there reaches this check only when the tag moves.
-    # The check needs no stored token.
+    # Public CI actions (default branch). The check needs no stored token.
     - name: Checkout CI actions
       uses: actions/checkout@v4
       with:
         repository: moengage/sdk-ci-actions
-        ref: v3
         path: sdk-ci-actions
         persist-credentials: false
 
