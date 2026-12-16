@@ -24,7 +24,8 @@ passed_inputs = inputs.filter { |key, value| !repo_flag_mapping.values.include?(
 passed_inputs['base-version'] = config.packages.first.version
 passed_inputs['sdk-version'] = config.sdkVerMin
 
+# Each plugin's release workflow lives in moengage/sdk-automation-scripts as <repo>-release.yml
 repo_flag_mapping.each do |repo, flag|
   next unless MoEngagePluginSDK::TRUE_VALUES.include?("#{inputs[flag]}")
-  system("echo '#{JSON.generate(passed_inputs)}' | gh workflow run cd.yml --ref development --repo \"moengage/#{repo}\" --json", out: STDOUT, exception: true)
+  system("echo '#{JSON.generate(passed_inputs)}' | gh workflow run #{repo}-release.yml --ref master --repo moengage/sdk-automation-scripts --json", out: STDOUT, exception: true)
 end
