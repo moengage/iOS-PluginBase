@@ -10,6 +10,9 @@ on:
         required: false
         default: ''
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -28,23 +31,22 @@ jobs:
           echo "$variable" >> $GITHUB_ENV
         done
 
-    - name: Checkout scripts
+    # Public CI actions (default branch). The check needs no stored token.
+    - name: Checkout CI actions
       uses: actions/checkout@v4
       with:
-        token: ${{ secrets.SDK_BOT_ACCESS_TOKEN }}
-        path: scripts
-        repository: moengage/sdk-automation-scripts
+        repository: moengage/sdk-ci-actions
+        path: sdk-ci-actions
+        persist-credentials: false
 
     - name: Setup dev environment
-      uses: ./scripts/actions/ios-action-setup
-      env:
-        SDK_BOT_ACCESS_TOKEN: ${{ secrets.SDK_BOT_ACCESS_TOKEN }}
+      uses: ./sdk-ci-actions/actions/ios-action-setup
 
     - name: Checkout source repository
       uses: actions/checkout@v4
       with:
-        token: ${{ secrets.SDK_BOT_ACCESS_TOKEN }}
         path: source
+        persist-credentials: false
 
     - name: Build and Run tests
       working-directory: ./source
@@ -63,28 +65,27 @@ jobs:
           echo "$variable" >> $GITHUB_ENV
         done
 
-    - name: Checkout scripts
+    # Public CI actions (default branch). The check needs no stored token.
+    - name: Checkout CI actions
       uses: actions/checkout@v4
       with:
-        token: ${{ secrets.SDK_BOT_ACCESS_TOKEN }}
-        path: scripts
-        repository: moengage/sdk-automation-scripts
+        repository: moengage/sdk-ci-actions
+        path: sdk-ci-actions
+        persist-credentials: false
 
     - name: Setup dev environment
-      uses: ./scripts/actions/ios-action-setup
-      env:
-        SDK_BOT_ACCESS_TOKEN: ${{ secrets.SDK_BOT_ACCESS_TOKEN }}
+      uses: ./sdk-ci-actions/actions/ios-action-setup
 
     - name: Checkout source repository
       uses: actions/checkout@v4
       with:
-        token: ${{ secrets.SDK_BOT_ACCESS_TOKEN }}
         path: source
+        persist-credentials: false
 
     - name: Validate CHANGELOG
-      run: ${{ github.workspace }}/scripts/scripts/release/ios/validate_changelog.rb
+      run: ${{ github.workspace }}/sdk-ci-actions/scripts/ios/validate_changelog.rb
       working-directory: ./source
 
     - name: Build and Run tests
-      run: ${{ github.workspace }}/scripts/scripts/release/ios/build_swift_package.rb
+      run: ${{ github.workspace }}/sdk-ci-actions/scripts/ios/build_swift_package.rb
       working-directory: ./source
