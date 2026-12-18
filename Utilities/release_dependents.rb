@@ -20,7 +20,8 @@ repo_flag_mapping = {
 
 inputs = JSON.parse(ENV['MO_WORKFLOW_INPUTS'])
 config = JSON.parse(File.read('package.json'), {object_class: OpenStruct})
-passed_inputs = inputs.filter { |key, value| !repo_flag_mapping.values.include?(key) }
+# Plugins always release from their development branch, so `branch` is not passed on
+passed_inputs = inputs.filter { |key, value| !repo_flag_mapping.values.include?(key) && key != 'branch' }
 passed_inputs['base-version'] = config.packages.first.version
 passed_inputs['sdk-version'] = config.sdkVerMin
 
